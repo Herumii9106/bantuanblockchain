@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## BantuanTrace
+- Keep the prototype browser-only and label record changes as local until the real Anchor program ID and IDL are supplied, so simulations cannot be mistaken for on-chain writes.
