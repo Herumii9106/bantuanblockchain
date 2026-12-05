@@ -14,4 +14,12 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches a page for local record verification", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/verifikasi/BT-001");
+
+    expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
+  });
 });

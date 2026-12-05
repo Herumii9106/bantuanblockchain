@@ -10,33 +10,43 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as VerifikasiCodeRouteImport } from './routes/verifikasi.$code'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VerifikasiCodeRoute = VerifikasiCodeRouteImport.update({
+  id: '/verifikasi/$code',
+  path: '/verifikasi/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/verifikasi/$code': typeof VerifikasiCodeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/verifikasi/$code': typeof VerifikasiCodeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/verifikasi/$code': typeof VerifikasiCodeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/verifikasi/$code'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/verifikasi/$code'
+  id: '__root__' | '/' | '/verifikasi/$code'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  VerifikasiCodeRoute: typeof VerifikasiCodeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +58,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/verifikasi/$code': {
+      id: '/verifikasi/$code'
+      path: '/verifikasi/$code'
+      fullPath: '/verifikasi/$code'
+      preLoaderRoute: typeof VerifikasiCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  VerifikasiCodeRoute: VerifikasiCodeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
