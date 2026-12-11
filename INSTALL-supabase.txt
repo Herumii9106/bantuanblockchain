@@ -1,0 +1,18 @@
+UPDATE: simpan berkas di Supabase (privat)
+
+1. Ekstrak zip di ~/bantuanblockchain.
+2. Pasang perubahan form penyalur (satu kali):
+       python3 tambah-berkas.py
+   Harus muncul: "Selesai: OnChainWorkspace.tsx diperbarui."
+3. Isi server/.env (nano server/.env), tambahkan baris:
+       SUPABASE_URL=https://KODEPROJECTMU.supabase.co
+       SUPABASE_SERVICE_KEY=(key rahasia dari Supabase, JANGAN dikirim ke chat)
+   Nama bucket bawaan: berkas-bantuan (privat). Kalau namamu beda, tambahkan SUPABASE_BUCKET=namamu
+4. Ctrl+C lalu npm run server. Harus muncul:
+       Penyimpanan berkas: Supabase aktif (bucket berkas-bantuan)
+5. Refresh browser (Ctrl+Shift+R).
+6. Tes: sebagai Penyalur, buat pengajuan baru dengan berkas dummy.
+   - Setelah transaksi, Phantom meminta tanda tangan pesan (bukan transaksi, gratis). Setujui.
+   - Muncul "Salinan berkas tersimpan privat di penyimpanan server."
+   - Di Catatan saya sebagai penyalur, muncul "Berkas tersimpan: namaberkas" + tombol Unduh berkas.
+   - Cek di Supabase: Storage > berkas-bantuan > folder BT-xxx.

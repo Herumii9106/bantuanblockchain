@@ -1,0 +1,11 @@
+UPDATE: riwayat percakapan AI (database SQLite)
+
+1. Ekstrak zip di ~/bantuanblockchain (menimpa server/app.mjs, agent.mjs, index.mjs,
+   test, dan AsistenAI.tsx; menambah server/db.mjs).
+2. Cek versi Node (harus 22.13 atau lebih baru):
+       node -v
+   Kalau lebih lama, kabari saya.
+3. Tambahkan ke .gitignore (supaya riwayat chat tidak ikut GitHub):
+       echo "server/data/*.db*" >> .gitignore
+4. Ctrl+C lalu npm run server lagi. File database dibuat otomatis di server/data/bantuantrace.db.
+5. Refresh halaman, klik Tanya AI.

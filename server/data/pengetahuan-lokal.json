@@ -1,0 +1,248 @@
+[
+  {
+    "id": "KB-01",
+    "judul": "Alur status penyaluran",
+    "jenis": "aturan sistem",
+    "kata_kunci": [
+      "status",
+      "alur",
+      "diajukan",
+      "disetujui",
+      "dicairkan",
+      "diterima",
+      "dibatalkan",
+      "tahap"
+    ],
+    "isi": "Status berurutan: Diajukan, Disetujui, Dicairkan, lalu Diterima. Dibatalkan bisa dilakukan penyalur selama belum Diterima. Loncat tahap ditolak oleh program.",
+    "sumber": "Desain sistem BantuanTrace, Modul 1 (CONTOH DUMMY)"
+  },
+  {
+    "id": "KB-02",
+    "judul": "Data on-chain dan off-chain",
+    "jenis": "aturan sistem",
+    "kata_kunci": [
+      "on-chain",
+      "off-chain",
+      "blockchain",
+      "data",
+      "hash",
+      "disimpan",
+      "privasi",
+      "nama",
+      "supabase",
+      "berkas",
+      "unggah",
+      "penyimpanan"
+    ],
+    "isi": "Yang ditulis ke blockchain hanya kode anonim, hash data, status, waktu, dan alamat wallet. Nama penerima, nominal, dan dokumen asli tidak pernah masuk blockchain. Berkas dummy tidak masuk ke blockchain. Bila penyimpanan Supabase diaktifkan, salinan berkas disimpan privat di server dan hanya penyalur catatan itu yang bisa mengunduhnya dengan tanda tangan wallet; hash berkas tetap menjadi pembuktinya.",
+    "sumber": "Desain sistem BantuanTrace, Modul 1 (CONTOH DUMMY)"
+  },
+  {
+    "id": "KB-03",
+    "judul": "Bukti terima oleh penerima",
+    "jenis": "aturan sistem",
+    "kata_kunci": [
+      "bukti",
+      "terima",
+      "penerima",
+      "konfirmasi",
+      "qr",
+      "wallet",
+      "tanda tangan"
+    ],
+    "isi": "Penerima mengonfirmasi sendiri dengan menandatangani transaksi dari wallet-nya. Setelah status Diterima, penerima mendapat kartu Bukti Terima dengan kode QR yang membuka halaman verifikasi publik.",
+    "sumber": "Desain sistem BantuanTrace, Modul 1 (CONTOH DUMMY)"
+  },
+  {
+    "id": "KB-04",
+    "judul": "Cek integritas dokumen",
+    "jenis": "dokumen atau uji lab",
+    "kata_kunci": [
+      "integritas",
+      "dokumen",
+      "salt",
+      "berkas",
+      "sesuai",
+      "hash",
+      "verifikasi",
+      "cocok"
+    ],
+    "isi": "Hash dihitung dari data catatan, hash berkas, dan salt rahasia. Siapa pun yang punya berkas asli dan salt bisa menghitung ulang di peramban dan membandingkannya dengan hash di blockchain. Beda satu karakter saja hasilnya TIDAK SESUAI. Tanpa salt, hash tidak bisa diuji.",
+    "sumber": "Desain sistem BantuanTrace, Modul 1 (CONTOH DUMMY)"
+  },
+  {
+    "id": "KB-05",
+    "judul": "Batas arti SESUAI",
+    "jenis": "aturan komunitas",
+    "kata_kunci": [
+      "sesuai",
+      "layak",
+      "palsu",
+      "asli",
+      "keputusan",
+      "sengketa",
+      "kelayakan",
+      "penerima"
+    ],
+    "isi": "SESUAI hanya berarti dokumen tidak berubah sejak dicatat. Itu bukan bukti penerima layak menerima bantuan dan bukan vonis bahwa suatu catatan benar atau salah. Sengketa dibawa ke komite penyalur, bukan diputuskan sistem atau AI.",
+    "sumber": "Kesepakatan tim BantuanTrace (CONTOH DUMMY)"
+  },
+  {
+    "id": "KB-06",
+    "judul": "Perlindungan data pribadi",
+    "jenis": "aturan hukum",
+    "kata_kunci": [
+      "pribadi",
+      "pdp",
+      "undang-undang",
+      "hukum",
+      "data",
+      "hapus",
+      "privasi",
+      "identitas"
+    ],
+    "isi": "Data pribadi tidak boleh ditulis ke blockchain karena catatan blockchain permanen. UU Pelindungan Data Pribadi No. 27 Tahun 2022 menjadi acuan, sehingga data pribadi disimpan off-chain dan bisa dihapus bila diminta.",
+    "sumber": "UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi"
+  },
+  {
+    "id": "KB-07",
+    "judul": "Peran pengguna",
+    "jenis": "aturan sistem",
+    "kata_kunci": [
+      "admin",
+      "penyalur",
+      "penerima",
+      "publik",
+      "peran",
+      "auditor",
+      "hak",
+      "akses"
+    ],
+    "isi": "Admin mendaftarkan wallet penyalur. Penyalur mencatat, menyetujui, mencairkan, atau membatalkan. Penerima hanya mengonfirmasi bantuan miliknya. Publik hanya membaca dan memverifikasi tanpa dompet.",
+    "sumber": "Desain sistem BantuanTrace, Modul 1 (CONTOH DUMMY)"
+  },
+  {
+    "id": "KB-08",
+    "judul": "Batasan prototipe",
+    "jenis": "aturan sistem",
+    "kata_kunci": [
+      "devnet",
+      "prototipe",
+      "dummy",
+      "batasan",
+      "mainnet",
+      "resmi",
+      "uji",
+      "akademik"
+    ],
+    "isi": "Sistem berjalan di Solana Devnet dengan data dummy dan bukan sistem resmi. Tidak memakai mainnet atau dana nyata dan tidak menyimpan private key atau seed phrase.",
+    "sumber": "Ketentuan Modul 6 praktikum"
+  },
+  {
+    "id": "KB-09",
+    "judul": "Langkah admin",
+    "jenis": "panduan",
+    "kata_kunci": [
+      "langkah",
+      "admin",
+      "inisialisasi",
+      "daftar",
+      "penyalur",
+      "tambah",
+      "hapus",
+      "pertama"
+    ],
+    "isi": "1) Hubungkan Phantom dengan akun Admin. 2) Pertama kali saja: klik Inisialisasi program lalu Jadikan wallet ini Admin, setujui di Phantom. 3) Di panel Kelola penyalur, isi wallet penyalur lalu klik Tambah penyalur dan setujui di Phantom. 4) Untuk mencabut akses, isi wallet yang sama lalu klik Hapus penyalur.",
+    "sumber": "Panduan penggunaan BantuanTrace (CONTOH DUMMY)"
+  },
+  {
+    "id": "KB-10",
+    "judul": "Langkah penyalur",
+    "jenis": "panduan",
+    "kata_kunci": [
+      "langkah",
+      "penyalur",
+      "catat",
+      "pengajuan",
+      "setujui",
+      "cairkan",
+      "batalkan",
+      "berkas",
+      "salt",
+      "input"
+    ],
+    "isi": "1) Hubungkan Phantom dengan wallet yang sudah didaftarkan admin sebagai penyalur. 2) Di Catat pengajuan baru, isi wallet penerima dan pilih berkas dummy; berkas tidak diunggah, hanya hash-nya dicatat. 3) Klik Catat di blockchain dan setujui di Phantom; kode BT-xxx dibuat otomatis. 4) Simpan salt yang ditampilkan karena dibutuhkan untuk cek integritas. 5) Di Catatan saya sebagai penyalur, gunakan tombol Setujui, lalu Cairkan, atau Batalkan bila pengajuan tidak dilanjutkan.",
+    "sumber": "Panduan penggunaan BantuanTrace (CONTOH DUMMY)"
+  },
+  {
+    "id": "KB-11",
+    "judul": "Langkah penerima",
+    "jenis": "panduan",
+    "kata_kunci": [
+      "langkah",
+      "penerima",
+      "konfirmasi",
+      "terima",
+      "bukti",
+      "qr",
+      "wallet",
+      "phantom"
+    ],
+    "isi": "1) Hubungkan Phantom dengan wallet yang tercantum sebagai penerima. 2) Di panel Bantuan untuk wallet saya, cari catatan berstatus Dicairkan. 3) Klik Konfirmasi Terima dan setujui di Phantom. 4) Setelah itu status menjadi Diterima dan muncul Bukti terima berisi kode QR dan tautan verifikasi yang bisa disalin.",
+    "sumber": "Panduan penggunaan BantuanTrace (CONTOH DUMMY)"
+  },
+  {
+    "id": "KB-12",
+    "judul": "Langkah verifikasi publik",
+    "jenis": "panduan",
+    "kata_kunci": [
+      "langkah",
+      "publik",
+      "verifikasi",
+      "periksa",
+      "kode",
+      "cek",
+      "integritas",
+      "salt",
+      "berkas"
+    ],
+    "isi": "1) Di beranda, isi kode pada Periksa kode catatan, misalnya BT-001; tanpa dompet dan tanpa akun. 2) Halaman verifikasi menampilkan status, wallet penerima dan penyalur, waktu, hash, dan riwayat status. 3) Untuk cek integritas, pilih berkas uji dan isi salt dari penyalur, lalu lihat hasilnya: SESUAI atau TIDAK SESUAI. Hasil itu hanya menunjukkan hash cocok atau tidak.",
+    "sumber": "Panduan penggunaan BantuanTrace (CONTOH DUMMY)"
+  },
+  {
+    "id": "KB-13",
+    "judul": "Masalah umum dan solusinya",
+    "jenis": "panduan",
+    "kata_kunci": [
+      "masalah",
+      "error",
+      "gagal",
+      "menunggu",
+      "phantom",
+      "simulate",
+      "saldo",
+      "faucet",
+      "sol",
+      "solusi"
+    ],
+    "isi": "Tombol Menunggu Phantom macet: tutup panel samping Phantom, refresh halaman, hubungkan ulang, lalu ulangi aksi dan setujui di jendela Phantom. Failed to simulate atau transaction reverted: biasanya aksi sudah pernah dilakukan (misalnya penyalur sudah terdaftar), status tidak sesuai urutan, atau saldo SOL Devnet kurang. Minta SOL Devnet di faucet.solana.com. Pastikan Testnet Mode Phantom aktif dan akun yang dipakai sesuai peran.",
+    "sumber": "Panduan penggunaan BantuanTrace (CONTOH DUMMY)"
+  },
+  {
+    "id": "KB-14",
+    "judul": "Urutan kerja dari awal sampai akhir",
+    "jenis": "panduan",
+    "kata_kunci": [
+      "urutan",
+      "langkah",
+      "alur",
+      "awal",
+      "akhir",
+      "semua",
+      "peran",
+      "mulai"
+    ],
+    "isi": "Urutan: (1) Admin inisialisasi program dan mendaftarkan penyalur. (2) Penyalur mencatat pengajuan dengan wallet penerima dan berkas dummy. (3) Penyalur menyetujui lalu mencairkan. (4) Penerima mengonfirmasi terima dan mendapat bukti QR. (5) Siapa pun memverifikasi kode dan mengecek integritas dokumen tanpa dompet.",
+    "sumber": "Panduan penggunaan BantuanTrace (CONTOH DUMMY)"
+  }
+]
